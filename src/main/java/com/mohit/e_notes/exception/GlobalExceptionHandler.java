@@ -45,4 +45,12 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.badRequest().body(map);
 	   
 	}
+	
+	@ExceptionHandler(ExistingDataException.class)
+	public ResponseEntity<?> handleExistingDataException(Exception e)
+	{
+		return new ResponseEntity<>(e.getMessage(),HttpStatus.CONFLICT);
+	}
+	
+	
 }

@@ -26,6 +26,12 @@ public interface CategoryRepository extends JpaRepository<Category, Integer> {
 
 
 	List<Category> findByIsActiveTrueAndIsDeletedFalse();
+
+	
+	Boolean existsByName(String name);
+
+	Boolean existsByNameAndIdNot(String name , Integer id);
+	
 	
 	
 	

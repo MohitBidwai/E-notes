@@ -10,6 +10,7 @@ import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.mohit.e_notes.entity.Category;
+import com.mohit.e_notes.exception.ExistingDataException;
 import com.mohit.e_notes.exception.ResourceNotFoundException;
 import com.mohit.e_notes.repository.CategoryRepository;
 import com.mohit.e_notes.service.CategoryService;
@@ -38,10 +39,17 @@ public class CategoryServiceImpl implements CategoryService {
 //		category.setName(categoryDto.getName());
 //		category.setDescription(categoryDto.getDescription());
 //		category.setIsActive(categoryDto.getIsActive());
+	     Boolean existingCategory = categoryRepository.existsByName(categoryDto.getName());
+	
+	    if(existingCategory)
+	    {
+	    	throw new ExistingDataException("Category with this name is already Present");
+	    }
+	    
 		Category category = mapper.map(categoryDto, Category.class);
 		category.setIsDeleted(false);
-		category.setCreatedBy(1);
-		category.setCreatedOn(new Date());
+//		category.setCreatedBy(1);
+//		category.setCreatedOn(new Date());
 		Category savedCategory = categoryRepository.save(category);
 		
 		if(ObjectUtils.isEmpty(savedCategory))
@@ -138,16 +146,26 @@ public class CategoryServiceImpl implements CategoryService {
 	public String updateCategory(Integer id, CategoryRequestDto categoryRequestDto) {
 		// TODO Auto-generated method stub
 		Optional<Category> category = categoryRepository.findById(id);
+		Boolean existingCategory = categoryRepository.existsByNameAndIdNot(categoryRequestDto.getName(),id);
+		
 		if(category.isEmpty()) 
 		{
 			return "Category with id not found " + id;
 		}
 		
 		
+		
+		else if(existingCategory)
+		 
+		{
+			throw new ExistingDataException("Categroy already exists: ");
+		}
+		
+		
 		Category categoryToUpdate = category.get();
 		mapper.map(categoryRequestDto,categoryToUpdate);
-		categoryToUpdate.setUpdatedBy(1);
-		categoryToUpdate.setUpdatedOn(new Date());
+//		categoryToUpdate.setUpdatedBy(1);
+//		categoryToUpdate.setUpdatedOn(new Date());
 		categoryRepository.save(categoryToUpdate);
 		
 		return "Category updated successfully with id : " + id; 
