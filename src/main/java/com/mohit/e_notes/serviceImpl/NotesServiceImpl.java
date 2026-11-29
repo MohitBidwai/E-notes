@@ -68,7 +68,7 @@ public class NotesServiceImpl implements NotesService
         Used metadata to store in mysql and file upload are done in local storage to modify this code need to create
         file upload service  */
 
-       if(file.isEmpty() || file == null)
+       if(file == null || file.isEmpty()  )
        {
           return null;
        }

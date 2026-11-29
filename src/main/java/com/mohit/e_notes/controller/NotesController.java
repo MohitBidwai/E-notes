@@ -5,11 +5,13 @@ import com.mohit.e_notes_DTO.NotesDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.Collection;
 import java.util.List;
 
@@ -20,10 +22,9 @@ public class NotesController {
 
 private final NotesService notesService;
 
-@PostMapping()
+@PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 public ResponseEntity<?> saveNotes(@RequestPart("notes") NotesDTO notesDTO  ,
-                                   @RequestPart(value = "file", required = false) MultipartFile file)
-{
+                                   @RequestPart(value = "file", required = false) MultipartFile file) throws IOException {
 
 
 
