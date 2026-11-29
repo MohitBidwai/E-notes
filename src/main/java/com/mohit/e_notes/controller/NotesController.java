@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Collection;
 import java.util.List;
@@ -20,9 +21,13 @@ public class NotesController {
 private final NotesService notesService;
 
 @PostMapping()
-public ResponseEntity<?> saveNotes(@RequestBody  NotesDTO notesDTO)
+public ResponseEntity<?> saveNotes(@RequestPart("notes") NotesDTO notesDTO  ,
+                                   @RequestPart(value = "file", required = false) MultipartFile file)
 {
-    Boolean savedNotes  =  notesService.saveNotes(notesDTO);
+
+
+
+    Boolean savedNotes  =  notesService.saveNotes(notesDTO,file);
     if(savedNotes)
     {
         return ResponseEntity.ok("Notes saved successfully");

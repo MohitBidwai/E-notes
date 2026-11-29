@@ -6,4 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface NotesReposiotry  extends JpaRepository<Notes, Integer> {
+
+
 }

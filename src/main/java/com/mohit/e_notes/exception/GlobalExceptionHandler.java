@@ -51,6 +51,13 @@ public class GlobalExceptionHandler {
 	{
 		return new ResponseEntity<>(e.getMessage(),HttpStatus.CONFLICT);
 	}
-	
-	
+
+
+	@ExceptionHandler(ImproperFileFormatException.class)
+	public ResponseEntity<?> handleImproperFileFormatException(Exception e)
+	{
+		return new ResponseEntity<>(e.getMessage(),HttpStatus.BAD_REQUEST);
+	}
+
+
 }

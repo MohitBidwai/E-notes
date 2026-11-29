@@ -31,7 +31,7 @@ public class CategoryServiceImpl implements CategoryService {
 
 	@Override
 	public Boolean saveCategory(CategoryDTO categoryDto) {
-		
+
 		//This method save the category to the db
 		
 		//this manual mapping but we will use model mapper instead

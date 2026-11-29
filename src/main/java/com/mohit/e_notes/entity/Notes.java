@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -24,6 +25,9 @@ public class Notes extends BaseModel {
 
     @ManyToOne
     private Category category;
+
+    @OneToMany(mappedBy = "notes")
+    private List<FileDetails> files;
 
 
 
