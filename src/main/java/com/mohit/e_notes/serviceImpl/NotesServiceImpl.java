@@ -63,6 +63,11 @@ public class NotesServiceImpl implements NotesService
 
     private FileDetails saveFileDetails(MultipartFile file) throws IOException {
 
+
+        /*
+        Used metadata to store in mysql and file upload are done in local storage to modify this code need to create
+        file upload service  */
+
        if(file.isEmpty() || file == null)
        {
           return null;
@@ -71,7 +76,7 @@ public class NotesServiceImpl implements NotesService
 
            String storedFileName =  uniqueFileNameGenerator(file.getContentType());
            Path uploadPath = Paths.get(uploadDir); // this point to our uploaded folder part
-           Files.createDirectories(uploadPath); // this create a directory if not present
+           Files.createDirectories(uploadPath); // this creates a directory if not present
            Path fileDestination =   uploadPath.resolve(storedFileName); // this gives the file destination
            Files.copy(file.getInputStream(),fileDestination); // actual file is uploaded here
 
@@ -80,6 +85,7 @@ public class NotesServiceImpl implements NotesService
            fileDetails.setFileSize(file.getSize());
            fileDetails.setFileType(file.getContentType());
            fileDetails.setStoredFileName(storedFileName);
+           //store file path to db
            fileDetails.setFilePath(fileDestination.toAbsolutePath().toString());
 
            return fileDetails;
